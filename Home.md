@@ -1,3 +1,6 @@
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+
+
 # Dart Notes by Vikas Patel
 Here are the Hands-on notes for Dart Programming Language.   
 I created these notes while I was learning Dart Language.  
@@ -5,32 +8,6 @@ You can use these notes as a quick reference to Syntax and Demo.
 I've covered almost every fundamental concept of Dart in these notes.  
 
 [Take a look at my blog](https://www.villageprogrammer.blogspot.com/) 
-
-
-
-- [Dart Notes by Vikas Patel](#dart-notes-by-vikas-patel)
-- [1. Basics](#1-basics)
-  - [1.1 The Main Function](#11-the-main-function)
-    - [The syntax of main function](#the-syntax-of-main-function)
-    - [Demo](#demo)
-  - [1.2 Data Types](#12-data-types)
-    - [Syntax creating variables in Dart](#syntax-creating-variables-in-dart)
-    - [Demo](#demo-1)
-  - [1.3 String and String Interpolation](#13-string-and-string-interpolation)
-  - [1.4 Constant and Final Variables](#14-constant-and-final-variables)
-    - [Demo](#demo-2)
-- [2. Control Statements](#2-control-statements)
-  - [2.1 If - Else Statements](#21-if---else-statements)
-      - [IF alone](#if-alone)
-      - [IF and ELSE together](#if-and-else-together)
-      - [IF-ELSE ladder](#if-else-ladder)
-    - [Demo](#demo-3)
-  - [2.2 Conditional Expression](#22-conditional-expression)
-  - [2.3 Switch Case](#23-switch-case)
-      - [Syntax](#syntax)
-    - [Demo](#demo-4)
-
-
 
 ---
 # 1. Basics
@@ -393,13 +370,218 @@ default:
 ```
 ---
 
+# 3. Looping
+We can repeat the statements using looping.  
+There are 3 loops in Dart :  
+* For 
+* While 
+* Do ...While
 
 
+## 3.1 For loop
+1. The loop first initializes the `iteration_var` 
+2. then checks `breaking_condition` 
+3. then executes the `Statements` and 
+4. increments or decrements the `iteration_var` and
+5. 2,3,4, are repeated until `breaking_condition` remains `true`. 
+   
+### Syntax
+
+```dart
+for(iteration_var; breaking_condition;  increment/decrement)  
+{
+    // Statements
+}
+```
+
+### Demo
+```dart
+// print even nums
+for (var i = 1; i <= 10; i++) {
+    if (i % 2 == 0){
+        print(i);
+    }
+}
+```
+
+### 3.1.1 For ... in Loop 
+#### Syntax 
+`for(var varname in IterableList){....}`
+#### Demo
+```dart
+// for ..in loop
+List names = ["Dave", "Andy", "Vikas", "Mark"];
+for (var name in names) {
+    print(name);    
+}
+
+```
+This loop is very useful when using List and other data containers.
+
+### 3.1.2 Variation in for
+we can omit the `initial`, `breaking` and `incr/decr` statements.  
+```dart 
+for (; x < 20; x++) {
+    print(x);
+}
+
+for(;;x++){
+    print(x);
+    if(x==10){
+        break;
+    }
+}
+
+for(var x = 0;;){
+    x++;
+    print(x);
+    if(x==10){
+        break;
+    }
+}
+
+```
+
+---
 
 
+## 3.2 While Loop
+While loop is an `entry controlled` loop.  
+The code inside `{...}` of while loop will execute only when the condition is `true`.
+
+### Syntax 
+`while(condition){...}`
+
+Here we declare a condition or breaking condition for the loop.  
+See the demo
+### Demo
+```dart
+// while loop
+// print 0...9
+var k = 0; // this is must
+while (k < 10) {
+    print(k);
+    k++;
+}
+```
+
+---
 
 
+## 3.3 Do ...While Loop
+Do ...while Loop is an `exit controlled` loop.  
+Here the `Statement` will run for the first time regardless the `condition` is `true` or `false`.  
+Then it will check the `condition` if it is `true` the the loop will continue execution otherwise it will jump out of the loop.  
 
+### Syntax
+`do{...} while(conditon);`
+Here the semicolon(`;`) is must.
+
+### Demo 
+```dart
+// print 0...9
+// do ..while loop
+int x = 0;
+do {
+    print(x);
+    x++;
+} while (x < 10);
+
+```  
+
+### While vs Do...While 
+Both work in similar manner.   
+But, `do...while` will execute at least once and `while` won't. 
+
+
+---
+
+## 3.4 Break and Continue
+These are two loop control statements.   
+Which are used to _forcefully control_ the flow of loop executin.
+### Break 
+`break` is used to stop the execution, and jump out of the loop.
+#### Demo
+
+```dart
+// break after printing 5
+for(int i = 0; i < 10; i++){
+    print(i);
+    if(i==5){
+        break;
+    }
+}
+
+// run and observe
+// break -> stop execution of loop
+for (int i = 0; i < 5; i++) {
+    for (int j = 0; j < 5; j++) {
+        print("$i $j");
+        if (i == 2 && j == 2) {
+            break; // will break inner loop
+        }
+    }
+}
+```
+**We have already used `break` in `switch...case` program above.**
+
+### Continue
+`continue` is used to skip current iteration.  
+#### Demo
+```dart 
+// continue -> skip an iteraion in a loop
+for (var i = 0; i < 10; i++) {
+    if (i == 5) {
+        // skip when i==5
+        continue;
+    }
+    print(i);
+}
+```
+---
+
+## 3.5 Label
+Label is a new concept in Dart (we have seen it in `C` language with its buddy `goto`).   
+This is not a magical spell from _Hogwarts_ that will do amazing magical things.  
+It is just a way to make loop more controlled than before.  
+We can name a block of code using label.  
+Take a look at below code snippet.  
+
+### Demo   
+```dart
+print("i j");
+
+outerLoop:
+for (int i = 0; i < 5; i++) {
+  // ignore: unused_label
+  innerloop:
+  for (int j = 0; j < 5; j++) {
+    print("$i $j");
+    if (i == 2 && j == 2) {
+      break outerLoop; // will break outerloop
+    }
+  }
+}
+```
+Try doing this and observe the result of `i j`.
+
+
+```dart
+print("i j");
+
+outerLoop:
+for (int i = 0; i < 5; i++) {
+  // ignore: unused_label
+  innerloop:
+  for (int j = 0; j < 5; j++) {
+    print("$i $j");
+    if (i == 2 && j == 2) {
+      break innerLoop; // will break innerloop
+    }
+  }
+}
+```
+---
 
 
 
